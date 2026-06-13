@@ -260,7 +260,9 @@ def flat_map_impl(func: Callable, sequence):
     :return: flat_map generator
     """
     for element in sequence:
-        yield from func(element)
+        result = func(element)
+        if result is not None:
+            yield from result
 
 
 def flat_map_t(func):
