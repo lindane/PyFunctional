@@ -438,8 +438,8 @@ def group_by_key_impl(sequence):
     """
     result = {}
     for element in sequence:
-        if result.get(element[0]):
-            result.get(element[0]).append(element[1])
+        if element[0] in result:
+            result[element[0]].append(element[1])
         else:
             result[element[0]] = [element[1]]
     return result.items()
