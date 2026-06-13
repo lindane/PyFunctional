@@ -113,6 +113,8 @@ class CompressedFile(ReusableFile):
 
     @classmethod
     def is_compressed(cls, data):
+        if cls.magic_bytes is None or len(data) < len(cls.magic_bytes):
+            return False
         return data.startswith(cls.magic_bytes)
 
 
