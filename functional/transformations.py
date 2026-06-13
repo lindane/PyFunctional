@@ -655,7 +655,8 @@ def inner_join_impl(other, sequence):
     """
     seq_dict = {}
     for element in sequence:
-        seq_dict[element[0]] = element[1]
+        if element[0] not in seq_dict:
+            seq_dict[element[0]] = element[1]
     seq_kv = seq_dict
     other_kv = dict(other)
     keys = seq_kv.keys() if len(seq_kv) < len(other_kv) else other_kv.keys()
