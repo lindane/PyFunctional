@@ -120,7 +120,7 @@ def unpack(packed):
     result = func(*args)
     if isinstance(result, Iterable):
         return list(result)
-    return None
+    return result
 
 
 def pack(func, args):
